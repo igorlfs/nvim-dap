@@ -440,22 +440,38 @@ M.open = repl.open
 M.toggle = repl.toggle
 
 
+---@param delta integer
 local function select_history(delta)
-  if not repl.buf then
+  if delta == 0 or not repl.buf then
     return
   end
-  history.idx = history.idx + delta
-  if history.idx < 1 then
-    history.idx = #history.entries
-  elseif history.idx > #history.entries then
-    history.idx = 1
+  local new_idx = history.idx + delta
+  if new_idx < 1 then
+    new_idx = #history.entries
+  elseif new_idx > #history.entries then
+    new_idx = 1
   end
-  local text = history.entries[history.idx]
+  local text = history.entries[new_idx]
   if text then
-    local lnum = vim.fn.line('$')
+    local lnum = line_count(repl.buf)
+    local cursor_line = api.nvim_win_get_cursor(repl.win)[1]
     local lines = vim.split(text, "\n", { plain = true })
     lines[1] = prompt .. lines[1]
-    api.nvim_buf_set_lines(repl.buf, lnum - 1, -1, true, lines)
+    if vim.fn.has("nvim-0.12") == 1 then
+      -- Do not got to previous item if not at the start
+      if delta < 0 and cursor_line > lnum + 1 then
+        vim.cmd("norm! k")
+        return
+      end
+      local cur_entry_lines = vim.split(history.entries[history.idx] or '', "\n", { plain = true })
+      -- Do not got to next item if not at the bottom
+      if delta > 0 and cursor_line < lnum + #cur_entry_lines then
+        vim.cmd("norm! j")
+        return
+      end
+    end
+    history.idx = new_idx
+    api.nvim_buf_set_lines(repl.buf, lnum, -1, true, lines)
     vim.fn.setcursorcharpos({ vim.fn.line("$"), vim.fn.col('$') })  -- move cursor to the end of line
   end
 end
