@@ -879,6 +879,7 @@ local function clear_running(session, thread_id)
   vim.fn.sign_unplace(session.sign_group)
   thread_id = thread_id or session.stopped_thread_id
   session.stopped_thread_id = nil
+  session.current_frame = nil
   local thread = session.threads[thread_id]
   if thread then
     thread.stopped = false
