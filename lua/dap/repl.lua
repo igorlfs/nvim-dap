@@ -522,8 +522,9 @@ do
       table.insert(items, {
         word = candidate.text or candidate.label,
         abbr = candidate.label,
-        dup = 0;
-        icase = 1;
+        dup = 0,
+        icase = 1,
+        menu = candidate.detail,
       })
     end
     return items
