@@ -300,6 +300,38 @@ describe("dap.repl completion", function()
     assert.are.same(expected_items, items)
   end)
 
+  it("Can handle responses with explicit start column mixed with missing length", function()
+    prepare_session(server, "dap> tbl. ", {
+      {
+        label = "length",
+      },
+      {
+        label = "[index]",
+        text = "[index]",
+        start = 3,
+        length = 1,
+      },
+    })
+
+    local startcol, items = getcompletion_results(server)
+    assert.are.same(#"dap> tbl." + 1, startcol)
+    local expected_items = {
+      {
+        abbr = '[index]',
+        dup = 0,
+        icase = 1,
+        word = '[index]',
+      },
+      {
+        abbr = 'length',
+        dup = 0,
+        icase = 1,
+        word = 'length',
+      },
+    }
+    assert.are.same(expected_items, items)
+  end)
+
   it("Can handle responses with explicit start column and prefix overlap", function()
     prepare_session(server, "dap> `info b", {
       {

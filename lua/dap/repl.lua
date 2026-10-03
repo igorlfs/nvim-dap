@@ -537,6 +537,7 @@ do
   local function get_start(items, prefix)
     local start = nil
     local mixed = false
+    local implicit = false
     for _, item in ipairs(items) do
       if item.start and (item.length or 0) > 0 then
         if start and start ~= item.start then
@@ -545,12 +546,19 @@ do
         else
           start = item.start
         end
-      end
-      if not start and (item.text or item.label):sub(1, #prefix) == prefix then
-        start = 0
+      else
+        implicit = true
       end
     end
-    return mixed, start
+    if start then
+      return mixed or implicit, start
+    end
+    for _, item in ipairs(items) do
+      if (item.text or item.label):sub(1, #prefix) == prefix then
+        return false, 0
+      end
+    end
+    return false, nil
   end
 
   function M.omnifunc(findstart, base)
