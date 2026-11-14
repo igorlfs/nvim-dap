@@ -112,6 +112,7 @@ local function new_win(buf, winopts, wincmd)
     vim.wo[win][0].number = false
     vim.wo[win][0].foldcolumn = "0"
     vim.wo[win][0].signcolumn = "auto"
+    vim.wo[win][0].statuscolumn = ""
     vim.wo[win][0].wrap = false
   else
     vim.wo[win].wrap = false
