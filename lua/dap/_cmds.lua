@@ -108,7 +108,7 @@ function M.source(buf)
   local result = response[2]
   api.nvim_buf_set_lines(buf, 0, -1, true, vim.split(result.content, "\n", { plain = true }))
   local adapter_options = session.adapter.options or {}
-  local ft = mime_to_filetype[response.mimeType] or adapter_options.source_filetype
+  local ft = mime_to_filetype[result.mimeType] or adapter_options.source_filetype
   if ft then
     vim.bo[buf].filetype = ft
   elseif source_path ~= "" and vim.filetype then
