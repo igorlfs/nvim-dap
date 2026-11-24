@@ -269,6 +269,39 @@ describe('dap with fake server', function()
     assert.are.same('stackFrame1', session.current_frame.name)
   end)
 
+  it('jumps to location on stopped with reason=pause if no other thread is stopped', function()
+    local session = run_and_wait_until_initialized(config, server)
+    server.spy.clear()
+    server.client.threads = function(self, request)
+      self:send_response(request, {
+        threads = { { id = 1, name = 'thread1' }, }
+      })
+    end
+    server.client.stackTrace = function(self, request)
+      self:send_response(request, {
+        stackFrames = {
+          {
+            id = 1,
+            name = 'stackFrame1',
+            line = 1,
+          },
+        },
+      })
+    end
+    -- js-debug reports `debugger;` statements like this
+    session:event_stopped({
+      allThreadsStopped = false,
+      threadId = 1,
+      reason = 'pause',
+    })
+    vim.wait(1000, function() return #server.spy.requests == 3 end)
+    assert.are.same('threads', server.spy.requests[1].command)
+    assert.are.same('stackTrace', server.spy.requests[2].command)
+    assert.are.same(1, session.stopped_thread_id)
+    assert.are_not.same(nil, session.current_frame)
+    assert.are.same('stackFrame1', session.current_frame.name)
+  end)
+
   it('jump to location results in nice error if location outside buffer contents', function()
     local buf = api.nvim_create_buf(true, false)
     local win = api.nvim_get_current_win()

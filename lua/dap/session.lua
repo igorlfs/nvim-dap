@@ -727,7 +727,7 @@ function Session:event_stopped(stopped)
       end
     end
 
-    local should_jump = stopped.reason ~= 'pause' or stopped.allThreadsStopped
+    local should_jump = stopped.reason ~= 'pause' or stopped.allThreadsStopped or self.stopped_thread_id == nil
 
     -- Some debug adapters allow to continue/step via custom REPL commands (via evaluate)
     -- That by-passes `clear_running`, resulting in self.stopped_thread_id still being set
