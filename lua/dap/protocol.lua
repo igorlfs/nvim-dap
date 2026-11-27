@@ -313,6 +313,29 @@
 ---@field instructionReference? string
 ---@field offset? number
 
+---@class dap.ExceptionFilterOptions
+---@field filterId string
+---@field condition? string
+---@field mode? string
+
+---@alias dap.ExceptionBreakMode 'never' | 'always' | 'unhandled' | 'userUnhandled';
+
+---@class dap.ExceptionPathSegment
+---@field negate? boolean
+---@field names string[]
+
+---@class dap.ExceptionOptions
+---@field path? dap.ExceptionPathSegment[]
+---@field breakMode dap.ExceptionBreakMode
+
+---@class dap.SetExceptionBreakpointsArguments
+---@field filters string[]
+---@field filterOptions? dap.ExceptionFilterOptions[]
+---@field exceptionOptions? dap.ExceptionOptions[]
+
+---@class dap.SetExceptionBreakpointsResponse
+---@field breakpoints? dap.Breakpoint[]
+
 ---@class dap.InitializedEvent
 
 ---@class dap.StoppedEvent

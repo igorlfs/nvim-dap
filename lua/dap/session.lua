@@ -1887,6 +1887,8 @@ end
 ---@overload fun(self: dap.Session, command: "stackTrace", arguments: dap.StackTraceArguments, on_result: fun(err: dap.ErrorResponse?, result: dap.StackTraceResponse?)?):(dap.ErrorResponse?, dap.StackTraceResponse?)
 ---@overload fun(self: dap.Session, command: "setExpression", arguments: dap.SetExpressionArguments, on_result: fun(err: dap.ErrorResponse?, result: dap.SetExpressionResponse?)?):(dap.ErrorResponse?, dap.SetExpressionResponse?)
 ---@overload fun(self: dap.Session, command: "setVariable", arguments: dap.SetVariableArguments, on_result: fun(err: dap.ErrorResponse?, result: dap.SetVariableResponse?)?):(dap.ErrorResponse?, dap.SetVariableResponse?)
+---@overload fun(self: dap.Session, command: "completions", arguments: dap.CompletionsArguments, on_result: fun(err: dap.ErrorResponse?, result: dap.CompletionsResponse?)?):(dap.ErrorResponse?, dap.CompletionsResponse?)
+---@overload fun(self: dap.Session, command: "setExceptionBreakpoints", arguments: dap.SetExceptionBreakpointsArguments, on_result: fun(err: dap.ErrorResponse?, result: dap.SetExceptionBreakpointsResponse?)?):(dap.ErrorResponse?, dap.SetExceptionBreakpointsResponse?)
 function Session:request(command, arguments, on_result)
   local payload = {
     seq = self.seq,
