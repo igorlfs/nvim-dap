@@ -166,7 +166,7 @@ end
 
 --- Returns all breakpoints grouped by bufnr
 ---@param bufexpr? integer|string
----@return table<integer, dap.bp>
+---@return table<integer, dap.bp[]>
 function M.get(bufexpr)
   local signs = get_breakpoint_signs(bufexpr)
   if #signs == 0 then
