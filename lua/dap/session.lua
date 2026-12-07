@@ -499,19 +499,19 @@ local function jump_to_location(bufnr, line, column, switchbuf, filetype)
   end
 
   function switchbuf_fn.split()
-    vim.cmd('split ' .. api.nvim_buf_get_name(bufnr))
+    vim.cmd('split ' .. vim.fn.fnameescape(api.nvim_buf_get_name(bufnr)))
     set_cursor(0, line, column)
     return true
   end
 
   function switchbuf_fn.vsplit()
-    vim.cmd('vsplit ' .. api.nvim_buf_get_name(bufnr))
+    vim.cmd('vsplit ' .. vim.fn.fnameescape(api.nvim_buf_get_name(bufnr)))
     set_cursor(0, line, column)
     return true
   end
 
   function switchbuf_fn.newtab()
-    vim.cmd('tabnew ' .. api.nvim_buf_get_name(bufnr))
+    vim.cmd('tabnew ' .. vim.fn.fnameescape(api.nvim_buf_get_name(bufnr)))
     set_cursor(0, line, column)
     return true
   end

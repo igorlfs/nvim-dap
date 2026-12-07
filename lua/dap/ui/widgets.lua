@@ -595,7 +595,7 @@ function M.preview(expr, opts)
   local value = eval_expression(expr)
 
   local function new_preview_buf()
-    vim.cmd('pedit ' .. 'dap-preview: ' .. value)
+    vim.cmd('pedit ' .. 'dap-preview: ' .. vim.fn.fnameescape(value))
     for _, win in pairs(api.nvim_list_wins()) do
       if vim.wo[win].previewwindow then
         local buf = api.nvim_win_get_buf(win)
@@ -614,7 +614,7 @@ function M.preview(expr, opts)
         return win
       end
     end
-    vim.cmd('pedit ' .. 'dap-preview: ' .. value)
+    vim.cmd('pedit ' .. 'dap-preview: ' .. vim.fn.fnameescape(value))
     for _, win in ipairs(api.nvim_list_wins()) do
       if vim.wo[win].previewwindow then
         return win
