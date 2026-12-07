@@ -101,7 +101,7 @@ M.repl = setmetatable({}, {
 ---@field restartFrame table<string, dap.RequestListener>
 ---@field reverseContinue table<string, dap.RequestListener>
 ---@field scopes table<string, dap.RequestListener>
----@field setBreakpoints table<string, dap.RequestListener>
+---@field setBreakpoints table<string, dap.RequestListener<dap.SetBreakpointsResponse, dap.SetBreakpointsArguments>>
 ---@field setDataBreakpoints table<string, dap.RequestListener>
 ---@field setExceptionBreakpoints table<string, dap.RequestListener>
 ---@field setExpression table<string, dap.RequestListener>
@@ -109,7 +109,7 @@ M.repl = setmetatable({}, {
 ---@field setInstructionBreakpoints table<string, dap.RequestListener>
 ---@field setVariable table<string, dap.RequestListener>
 ---@field source table<string, dap.RequestListener>
----@field stackTrace table<string, dap.RequestListener>
+---@field stackTrace table<string, dap.RequestListener<dap.StackTraceResponse,dap.StackTraceArguments>>
 ---@field stepBack table<string, dap.RequestListener>
 ---@field stepIn table<string, dap.RequestListener>
 ---@field stepInTargets table<string, dap.RequestListener>
